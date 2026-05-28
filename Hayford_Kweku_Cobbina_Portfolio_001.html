@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayford Kweku Cobbina Portfolio 001</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0b0c0f;
+  --surface:   #13151a;
+  --panel:     #1a1d24;
+  --border:    #272b35;
+  --text:      #ddd8ce;
+  --muted:     #7a7870;
+  --accent:    #d4a853;
+  --accent2:   #c05c3a;
+  --light:     #f0ebe0;
+  --white:     #ffffff;
+  --radius:    4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* noise */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 3.5rem;
+  background: rgba(11,12,15,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3.5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(212,168,83,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(192,92,58,0.06) 0%, transparent 60%),
+    var(--bg);
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(212,168,83,0.3);
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 2rem;
+  border-radius: var(--radius);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--light);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-name span { color: var(--accent); font-style: italic; }
+
+.hero-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  max-width: 550px;
+  line-height: 1.6;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.hero-meta-item {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-meta-item::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  padding: 0.8rem 2rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+.btn-outline {
+  padding: 0.8rem 2rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── SHARED ── */
+.section { padding: 6rem 0; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 3.5rem; }
+
+.sec-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--light);
+  line-height: 1.1;
+  margin-bottom: 3rem;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  margin-bottom: 3rem;
+  opacity: 0.3;
+}
+
+/* ── BIO ── */
+.bio-section { background: var(--surface); }
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.bio-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.bio-text strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.bio-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stat-card {
+  background: var(--panel);
+  padding: 1.8rem;
+  transition: background 0.2s;
+}
+.stat-card:hover { background: #1f2230; }
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+/* ── SKILLS MATRIX ── */
+.skills-section { background: var(--bg); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: border-color 0.2s;
+}
+.skill-group:hover { border-color: rgba(212,168,83,0.35); }
+
+.skill-group-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.skill-tag.highlight {
+  background: rgba(212,168,83,0.12);
+  color: var(--accent);
+}
+
+/* ── EXPERIENCE ── */
+.exp-section { background: var(--surface); }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.exp-item.visible { opacity: 1; transform: translateY(0); }
+.exp-item:last-child { border-bottom: none; }
+
+.exp-left { padding-top: 0.2rem; }
+
+.exp-period {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.exp-org {
+  font-size: 0.8rem;
+  color: var(--accent2);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+.exp-type {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+}
+
+.exp-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--light);
+  line-height: 1.25;
+  margin-bottom: 1.2rem;
+}
+
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.exp-bullets li {
+  font-size: 0.875rem;
+  color: #a09a8e;
+  padding-left: 1.4rem;
+  position: relative;
+  line-height: 1.6;
+}
+.exp-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.65em;
+  width: 5px; height: 1px;
+  background: var(--accent);
+}
+
+.exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+/* ── ACHIEVEMENTS ── */
+.ach-section { background: var(--bg); }
+
+.ach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.ach-card {
+  background: var(--surface);
+  padding: 2.5rem 2rem;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.ach-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ach-card:hover { background: var(--panel); }
+.ach-card:hover::before { opacity: 1; }
+
+.ach-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.ach-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--light);
+  margin-bottom: 0.4rem;
+}
+
+.ach-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── CASE STUDIES ── */
+.cases-section { background: var(--surface); }
+
+.cases-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.case-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  transition: border-color 0.2s;
+}
+.case-card:hover { border-color: rgba(212,168,83,0.3); }
+
+.case-meta {}
+.case-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(212,168,83,0.2);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+
+.case-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  border: 1px solid rgba(192,92,58,0.35);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.case-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--light);
+  line-height: 1.3;
+}
+
+.case-body {}
+.case-context {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.case-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.case-points li {
+  font-size: 0.85rem;
+  color: var(--text);
+  padding-left: 1.2rem;
+  position: relative;
+  line-height: 1.55;
+}
+.case-points li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.65em;
+  width: 5px; height: 1px;
+  background: var(--accent2);
+}
+
+/* ── CAREER NARRATIVE ── */
+.narrative-section { background: var(--bg); }
+
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  opacity: 0.3;
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 3rem 2.5rem;
+}
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 0.4rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.tl-period {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--light);
+  margin-bottom: 0.6rem;
+}
+
+.tl-body {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+/* ── EDUCATION ── */
+.edu-section { background: var(--surface); }
+
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+.edu-block-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.edu-entry { margin-bottom: 2rem; }
+.edu-degree {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--light);
+  margin-bottom: 0.3rem;
+}
+.edu-school { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+.edu-note { font-size: 0.78rem; color: var(--accent2); font-style: italic; }
+
+.dev-pills { display: flex; flex-direction: column; gap: 0.6rem; }
+.dev-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.dev-pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+
+
+/* ── CONTACT ── */
+.contact-section {
+  background: var(--bg);
+  text-align: center;
+  padding: 8rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(212,168,83,0.06) 0%, transparent 70%);
+}
+
+.contact-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--light);
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-link {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, color 0.2s;
+}
+.contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── FOOTER ── */
+footer {
+  background: #060709;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3a3830;
+}
+
+/* ── VOLUNTEERING ── */
+.vol-section { background: var(--bg); }
+
+.vol-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.vol-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: border-color 0.2s;
+}
+.vol-card:hover { border-color: rgba(212,168,83,0.35); }
+
+.vol-icon {
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.vol-role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--light);
+  margin-bottom: 0.3rem;
+}
+
+.vol-org {
+  font-size: 0.78rem;
+  color: var(--accent2);
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+}
+
+.vol-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── REFS ── */
+.refs-section { background: var(--surface); }
+.refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.ref-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+}
+.ref-name { font-size: 0.92rem; font-weight: 500; color: var(--light); margin-bottom: 0.2rem; }
+.ref-title { font-size: 0.78rem; color: var(--accent); margin-bottom: 0.6rem; }
+.ref-contact { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+/* ── FADE ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-tag     { animation: fadeUp 0.6s 0.1s both; }
+.hero-name    { animation: fadeUp 0.7s 0.25s both; }
+.hero-sub     { animation: fadeUp 0.6s 0.4s both; }
+.hero-meta    { animation: fadeUp 0.6s 0.5s both; }
+.hero-cta     { animation: fadeUp 0.6s 0.6s both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .hero { padding: 0 1.5rem 4rem; }
+  .container { padding: 0 1.5rem; }
+  .bio-grid, .edu-grid, .gaps-grid, .vol-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .ach-grid { grid-template-columns: 1fr 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.8rem; }
+  .case-card { grid-template-columns: 1fr; gap: 1rem; }
+  .refs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">H. N. K. Cobbina</a>
+  <ul class="nav-links">
+    <li><a href="#bio">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#volunteering">Volunteering</a></li>
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#cases">Projects</a></li>
+    <li><a href="#narrative">Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Portfolio 2026</div>
+    <h1 class="hero-name">Hayford<br><span>N. Kweku</span><br>Cobbina</h1>
+    <p class="hero-sub">Communications, Customer Experience and Operations Professional. Seven years building the systems, relationships, and content that keep organisations running.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">Accra, Ghana</div>
+      <div class="hero-meta-item">Remote-Ready</div>
+      <div class="hero-meta-item">kweku.cobbina01@gmail.com</div>
+      <div class="hero-meta-item">+233 553 665 266</div>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:kweku.cobbina01@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-outline">View experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="section bio-section" id="bio">
+  <div class="container">
+    <p class="sec-label">Professional Bio</p>
+    <h2 class="sec-title">Who I Am</h2>
+    <div class="divider"></div>
+    <div class="bio-grid">
+      <div>
+        <p class="bio-text">
+          I am a <strong>communications, operations, and customer experience professional</strong> based in Accra, Ghana, with seven years of work across financial services, media production, technology, and the non-profit sector.
+          <br><br>
+          My career has consistently sat at the intersection of <strong>people, process, and platforms</strong>. Whether managing a high-volume customer engagement function, coordinating field operations across multiple African countries, or producing multilingual content for broadcast, the through-line has been the same: clear communication, structured systems, and a genuine commitment to follow-through.
+          <br><br>
+          I work best when there is real complexity to navigate. I am as comfortable writing a weekly performance report for senior leadership as I am handling a live customer escalation or briefing a field crew on-site. I adapt quickly to new tools, environments, and team structures, and I bring <strong>operational discipline without losing sight of the human element</strong>.
+        </p>
+      </div>
+      <div>
+        <div class="bio-stats">
+          <div class="stat-card">
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Years of professional experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Industries worked across</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">African countries reached through operational and content work</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100+</div>
+            <div class="stat-label">Stakeholders supported in one role alone</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS MATRIX -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <p class="sec-label">Skills Matrix</p>
+    <h2 class="sec-title">What I Bring</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Customer and Client Operations</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Customer service management</span>
+          <span class="skill-tag">Escalation handling</span>
+          <span class="skill-tag">Live chat, email and phone support</span>
+          <span class="skill-tag">Client relationship management</span>
+          <span class="skill-tag highlight">CRM administration (Sprout Social)</span>
+          <span class="skill-tag">Retention and re-engagement campaigns</span>
+          <span class="skill-tag">First-contact resolution</span>
+          <span class="skill-tag">Customer education and onboarding</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Social Media and Content</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Social media management (7 years)</span>
+          <span class="skill-tag">Content calendar planning and scheduling</span>
+          <span class="skill-tag">Community monitoring and engagement</span>
+          <span class="skill-tag">Analytics and performance reporting</span>
+          <span class="skill-tag">Instagram, Facebook, TikTok</span>
+          <span class="skill-tag">Audio and video production</span>
+          <span class="skill-tag highlight">Multilingual content (10+ countries)</span>
+          <span class="skill-tag">On-camera media work (TV and radio)</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Operations and Coordination</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Field and multi-region operations</span>
+          <span class="skill-tag">SOP development and enforcement</span>
+          <span class="skill-tag">Event and logistics coordination</span>
+          <span class="skill-tag">Advance planning and venue sourcing</span>
+          <span class="skill-tag">Vendor and supplier management</span>
+          <span class="skill-tag">Programme milestone tracking</span>
+          <span class="skill-tag highlight">Weekly reporting to senior leadership</span>
+          <span class="skill-tag">Process documentation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Team Leadership and Training</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Team leadership (up to 7 staff)</span>
+          <span class="skill-tag">Cross-regional team coordination</span>
+          <span class="skill-tag">Staff training programme design</span>
+          <span class="skill-tag">Performance target setting</span>
+          <span class="skill-tag">Onboarding documentation</span>
+          <span class="skill-tag">Knowledge base development</span>
+          <span class="skill-tag">Quality assurance standards</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Technical and Digital Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Sprout Social CRM</span>
+          <span class="skill-tag">Google Workspace</span>
+          <span class="skill-tag">Microsoft Office Suite</span>
+          <span class="skill-tag">POS systems and deployment</span>
+          <span class="skill-tag">Sakai LMS</span>
+          <span class="skill-tag">Website management</span>
+          <span class="skill-tag">Hardware troubleshooting</span>
+          <span class="skill-tag">WhatsApp Business</span>
+          <span class="skill-tag">Zoom and remote tools</span>
+          <span class="skill-tag">Canva</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Domain Knowledge</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">AML and CTF compliance (Advanced)</span>
+          <span class="skill-tag">Responsible Gaming regulation</span>
+          <span class="skill-tag">Financial services operations</span>
+          <span class="skill-tag">Broadcast media production</span>
+          <span class="skill-tag">Community programme delivery</span>
+          <span class="skill-tag">Cultural and heritage programming</span>
+          <span class="skill-tag">IT support and systems</span>
+          <span class="skill-tag">Ghana market knowledge</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section exp-section" id="experience">
+  <div class="container">
+    <p class="sec-label">Career History</p>
+    <h2 class="sec-title">Professional Experience</h2>
+    <div class="divider"></div>
+    <div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <p class="exp-period">Apr 2019 – Feb 2026</p>
+          <p class="exp-org">Sports Betting Group Ghana Ltd. (Betway Ghana)</p>
+          <span class="exp-type">Sports Betting</span>
+        </div>
+        <div>
+          <h3 class="exp-role">Social Media and Customer Engagement Specialist</h3>
+          <ul class="exp-bullets">
+            <li>Owned the end-to-end customer engagement pipeline for a high-volume financial services platform, managing all inbound queries across <strong>live chat, email, and phone</strong> from first contact through to full resolution.</li>
+            <li>Administered <strong>Sprout Social CRM</strong> daily: scheduling content, monitoring community engagement across all platforms, tracking performance data, and producing weekly reports for senior leadership on pipeline health and campaign outcomes.</li>
+            <li>Ran targeted outbound <strong>retention and re-engagement campaigns</strong> end-to-end with the marketing and product teams, managing audience segmentation, content scheduling, and post-campaign performance analysis.</li>
+            <li>Acted as <strong>escalation point</strong> for complex or high-priority customer issues, resolving them efficiently and reducing repeat contact volumes through structured follow-up.</li>
+            <li>Enforced <strong>AML, CTF, and Responsible Gaming SOPs</strong> across all customer-facing operations, ensuring audit-ready data and regulatory compliance throughout.</li>
+            <li>Built and maintained a <strong>customer-facing knowledge base</strong> of FAQs and product guides, improving team efficiency and enabling customer self-service for common queries.</li>
+            <li>Identified recurring service gaps by analysing interaction data and surfaced process improvement recommendations to management with supporting evidence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <p class="exp-period">Jan 2018 – Feb 2019</p>
+          <p class="exp-org">Airpower Ministries</p>
+          <span class="exp-type">Broadcast and Events</span>
+        </div>
+        <div>
+          <h3 class="exp-role">Technical and Communications Specialist</h3>
+          <ul class="exp-bullets">
+            <li>Served as a member of a <strong>4-person advance operations team</strong>, deploying ahead of the main group across <strong>10+ African countries</strong> to conduct venue assessments, source and negotiate with local suppliers, and establish full operational infrastructure before team arrival.</li>
+            <li>Managed a <strong>production and field crew of up to 12</strong> on-site during live events, overseeing all technical and operational functions under high-pressure, time-sensitive conditions.</li>
+            <li>Produced, recorded, and edited <strong>audio and video content in multiple languages</strong> for broadcast distribution across TV, radio, and online platforms serving audiences across the continent.</li>
+            <li>Served as <strong>sound engineer</strong> for large-scale live events across a regional touring programme, managing full technical setup, operation, and breakdown.</li>
+            <li>Made <strong>on-camera media appearances</strong> at TV and radio stations across multiple countries to promote events and programme initiatives, comfortable in both prepared and live broadcast settings.</li>
+            <li>Coordinated <strong>stakeholder and media communications</strong> in advance of each event, including press briefings, partner liaison, and logistics confirmation across multiple regional offices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <p class="exp-period">Dec 2015 – Jun 2017</p>
+          <p class="exp-org">One Point Payments Ltd.</p>
+          <span class="exp-type">Fintech</span>
+        </div>
+        <div>
+          <h3 class="exp-role">Technical Associate and Team Lead</h3>
+          <ul class="exp-bullets">
+            <li>Led a team of <strong>7 staff across multiple Ghanaian regions</strong>, setting weekly performance targets, conducting reviews, maintaining accountability standards, and reporting outcomes directly to senior leadership.</li>
+            <li>Designed and delivered <strong>structured training programmes</strong> for new clients and staff on POS terminal systems and web-based store platforms, reducing onboarding time and cutting post-launch support requests.</li>
+            <li>Built operational <strong>SOPs, user guides, and onboarding documentation</strong> for all key processes, creating a consistent reference foundation that kept standards high without requiring constant supervision.</li>
+            <li>Managed the company's <strong>corporate website and social media channels</strong>, maintaining a consistent and professional brand presence across all platforms.</li>
+            <li>Served as the <strong>primary technical support contact</strong> for clients, performing hands-on hardware troubleshooting, network installation, and system maintenance across multiple office locations.</li>
+            <li>Coordinated <strong>field deployment and equipment logistics</strong> across regions, managing scheduling and operational sequencing for smooth multi-location execution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <p class="exp-period">Feb 2015 – Nov 2015</p>
+          <p class="exp-org">University of Ghana, College of Health Sciences</p>
+          <span class="exp-type">Higher Education</span>
+        </div>
+        <div>
+          <h3 class="exp-role">IT Support Intern</h3>
+          <ul class="exp-bullets">
+            <li>Provided hardware, software, and connectivity support to <strong>100+ academic and administrative staff</strong>, maintaining a structured ticket log and keeping resolution times low.</li>
+            <li>Contributed to the <strong>institution-wide deployment of Sakai LMS and Turnitin</strong>, supporting system configuration, user setup, and staff orientation sessions across the college.</li>
+            <li>Produced <strong>end-user documentation and FAQs</strong> that significantly reduced the volume of repeat support requests from non-technical staff and improved overall digital self-sufficiency.</li>
+            <li>Maintained the <strong>IT asset inventory</strong>, keeping equipment records accurate and flagging maintenance needs proactively.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEERING -->
+<section class="section vol-section" id="volunteering">
+  <div class="container">
+    <p class="sec-label">Community Contribution</p>
+    <h2 class="sec-title">Volunteering</h2>
+    <div class="divider"></div>
+    <div class="vol-grid">
+
+      <div class="vol-card">
+        <div class="vol-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="vol-body">
+          <div class="vol-role">Live Sound Engineer and Audio Technician</div>
+          <div class="vol-org">Lighthouse Chapel International / Qodesh Family Church, Sakumono</div>
+          <p class="vol-desc">Manages the full live audio production function for church services and events, including mixing, signal routing, and equipment setup and breakdown. Keeps the technical operation running reliably week to week in a live, unpredictable environment where there is no margin for error mid-service.</p>
+        </div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div class="vol-body">
+          <div class="vol-role">Live Sound Engineer and Audio Technician</div>
+          <div class="vol-org">Victory Bible Church International, Sakumono Province</div>
+          <p class="vol-desc">Provides live sound engineering support for services and programmes, applying the same technical standards and operational discipline maintained across professional engagements. Demonstrates active, ongoing practice of audio production skills outside of paid work.</p>
+        </div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="vol-body">
+          <div class="vol-role">Operations Volunteer</div>
+          <div class="vol-org">Frames Direct NGO</div>
+          <p class="vol-desc">Supports operational functions for a community-facing NGO, contributing coordination, logistics, and process support to programme delivery. Reflects a personal commitment to community development work that runs alongside and reinforces the professional operations background.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section ach-section" id="achievements">
+  <div class="container">
+    <p class="sec-label">Quantified Impact</p>
+    <h2 class="sec-title">Measurable Achievements</h2>
+    <div class="divider"></div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-num">7</div>
+        <div class="ach-title">Years of uninterrupted delivery at Sports Betting Group</div>
+        <div class="ach-desc">Maintained high satisfaction and resolution rates across live chat, email, and phone from 2019 through 2026 without reported service failures.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">10+</div>
+        <div class="ach-title">African countries reached through content and operations work</div>
+        <div class="ach-desc">Multilingual broadcast content and advance event logistics coordinated across a pan-African footprint, including TV, radio, and online distribution.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">12</div>
+        <div class="ach-title">Strong field crew managed on-site during live events</div>
+        <div class="ach-desc">Oversaw all on-ground functions during high-pressure touring activations, maintaining operational standards in real-time without supervisory support.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">100+</div>
+        <div class="ach-title">Stakeholders supported in IT role</div>
+        <div class="ach-desc">Resolved hardware, software, and connectivity issues for 100+ university staff while contributing to a college-wide LMS deployment.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">7</div>
+        <div class="ach-title">Team members led across multiple regions</div>
+        <div class="ach-desc">Set performance targets, conducted reviews, and reported outcomes to senior leadership in a lean, multi-location operational structure.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">4</div>
+        <div class="ach-title">Sectors of professional experience</div>
+        <div class="ach-desc">Financial services, broadcast media and events, fintech, and higher education. Each brought distinct operational and communications demands.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section cases-section" id="cases">
+  <div class="container">
+    <p class="sec-label">Projects and Case Studies</p>
+    <h2 class="sec-title">Selected Work</h2>
+    <div class="divider"></div>
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-meta">
+          <div class="case-num">01</div>
+          <span class="case-tag">Social Media Operations</span>
+          <h3 class="case-title">7-Year Social Media Function, Sports Betting Group Ghana (Betway Ghana)</h3>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Managing a consumer social media presence in a heavily regulated, high-volume financial services environment, where every public response carries compliance risk.</p>
+          <ul class="case-points">
+            <li>Managed the full social media management cycle using Sprout Social: content calendar planning, scheduling, daily community monitoring, real-time response to comments and DMs, and weekly analytics reporting.</li>
+            <li>Kept ahead of platform algorithm changes and competitor activity as part of the standard weekly workflow, not as an occasional project.</li>
+            <li>Aligned all social output with AML, CTF, and Responsible Gaming compliance requirements through rigorous SOP adherence.</li>
+            <li>Produced weekly performance reports tracking engagement trends, identifying content patterns, and feeding findings into the next planning cycle.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta">
+          <div class="case-num">02</div>
+          <span class="case-tag">Multi-Country Operations</span>
+          <h3 class="case-title">Pan-African Event Operations, Airpower Ministries</h3>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Coordinating large-scale cultural and community events across 10+ African countries as part of a small advance operations unit operating without a fixed base.</p>
+          <ul class="case-points">
+            <li>Deployed ahead of the main team in each country to conduct venue assessments, source local suppliers and accommodation, and confirm logistics before anyone else arrived.</li>
+            <li>Managed a crew of up to 12 on-site per event, overseeing briefings, technical setup, live production, and post-event wrap-up.</li>
+            <li>Produced multilingual content (audio and video) for broadcast across TV, radio, and online platforms, handling cultural adaptation across diverse African audiences.</li>
+            <li>Handled all advance stakeholder communications including media briefings and partner coordination in each country.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta">
+          <div class="case-num">03</div>
+          <span class="case-tag">Training and SOP Design</span>
+          <h3 class="case-title">Operational Infrastructure Build, One Point Payments</h3>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Building the training, documentation, and SOP foundation for a growing fintech with multi-region operations and a mix of technical and non-technical clients.</p>
+          <ul class="case-points">
+            <li>Designed and delivered training programmes for clients and staff on POS terminal systems and web-based store platforms, significantly reducing post-launch support volumes.</li>
+            <li>Produced user guides and operational SOPs that gave the team a reliable reference foundation and reduced recurring errors without constant managerial oversight.</li>
+            <li>Led a team of 7 across regions, setting weekly targets, running reviews, and reporting directly to senior leadership on operational performance.</li>
+            <li>Managed the corporate website and social channels alongside operational duties, maintaining brand consistency throughout.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta">
+          <div class="case-num">04</div>
+          <span class="case-tag">Independent Project</span>
+          <h3 class="case-title">Ghana Easter Itinerary, International Group (Canada), 2023</h3>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Planning and executing a full cultural travel experience across Ghana for a group of international visitors experiencing the country for the first time.</p>
+          <ul class="case-points">
+            <li>Designed a complete multi-day Easter itinerary across the Volta Region, covering cultural, historical, and recreational sites, dining, and day-to-day logistics.</li>
+            <li>Curated experiences specifically for first-time international visitors to Ghana, balancing cultural depth with accessibility and genuine personal warmth.</li>
+            <li>Handled all on-the-day logistics management, adapting the itinerary in real time as needed to keep the experience smooth and memorable.</li>
+            <li>Demonstrated the same advance planning, vendor coordination, and guest communication skills transferable to diaspora and heritage tourism contexts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-meta">
+          <div class="case-num">05</div>
+          <span class="case-tag">Systems Deployment</span>
+          <h3 class="case-title">Sakai LMS Rollout, University of Ghana College of Health Sciences</h3>
+        </div>
+        <div class="case-body">
+          <p class="case-context">Supporting the institution-wide deployment of a new learning management system for 100+ academic and administrative staff with varying levels of digital literacy.</p>
+          <ul class="case-points">
+            <li>Contributed to system configuration, user account setup, and staff orientation sessions across the college during the Sakai LMS and Turnitin integration project.</li>
+            <li>Produced end-user documentation and FAQs that reduced repeat support requests and improved staff confidence with the new platform.</li>
+            <li>Maintained the IT asset inventory and resolved hardware, software, and connectivity issues throughout the deployment period.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER NARRATIVE -->
+<section class="section narrative-section" id="narrative">
+  <div class="container">
+    <p class="sec-label">Career Narrative</p>
+    <h2 class="sec-title">The Story So Far</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2013 to 2015</p>
+        <h3 class="tl-title">Foundation: Technology, Documentation, and Systems Thinking</h3>
+        <p class="tl-body">An IT degree at Ghana Technology University College and an internship at the University of Ghana's College of Health Sciences gave Hayford his grounding in how systems work and why documentation matters. Working with 100+ staff during an LMS deployment, he developed an early discipline around structured communication, user-focused writing, and technical problem-solving. His final year project, a drug availability and pharmacy location app, showed an instinct for using technology to solve real-world access problems.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2015 to 2017</p>
+        <h3 class="tl-title">Growth: Leadership, Operations, and Client Relationships</h3>
+        <p class="tl-body">One Point Payments gave him his first taste of genuine leadership: a team of 7 across multiple regions, a growing client base, and the need to build operational infrastructure from scratch. He designed training programmes, built SOPs, produced documentation, and served as the primary client contact for technical issues. This was where he learned that reliability is a system, not a personality trait. You build it through clear processes, consistent standards, and documentation that works without you in the room.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2018 to 2019</p>
+        <h3 class="tl-title">Expansion: Pan-African Operations, Production, and Pressure</h3>
+        <p class="tl-body">Airpower Ministries took him across 10+ African countries as part of a 4-person advance operations team, managing everything from venue sourcing to on-site crew management to multilingual broadcast content. The work demanded adaptability in unfamiliar environments, cultural sensitivity across diverse audiences, and the ability to hold complex logistics together under real time pressure. It was a significant broadening of what he understood "operations" to mean, and it built confidence that most problems can be solved if you prepare carefully and communicate clearly.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2019 to 2026</p>
+        <h3 class="tl-title">Depth: Seven Years Building a Customer Engagement Function</h3>
+        <p class="tl-body">Nearly seven years at Sports Betting Group Ghana (Betway Ghana) represents the deepest professional investment in the career so far. Managing a high-volume customer engagement and social media function in a regulated financial services environment required technical fluency with Sprout Social, editorial discipline for content, compliance rigour for all customer communications, and the interpersonal steadiness to de-escalate difficult interactions while maintaining consistency. Weekly reporting to senior leadership sharpened his ability to translate operational data into clear strategic narrative. The long tenure signals what a good employer gets: someone who commits, builds expertise, and stays through the hard periods.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-period">2026 and beyond</p>
+        <h3 class="tl-title">Next Chapter: Depth, Scope, and Greater Impact</h3>
+        <p class="tl-body">The career so far has built strong foundations across customer operations, social media, field coordination, content production, and team leadership. Throughout it all, a parallel thread has run consistently: volunteering as a live sound engineer at two churches in Sakumono and as an operations volunteer with Frames Direct NGO. These are not resume fillers. They are evidence of someone who keeps their skills active, shows up reliably outside of paid obligation, and has a genuine investment in community. The next professional step is a role that draws on more than one of these strengths at a time, whether that is a senior customer operations position, a communications leadership role, a programme officer function, or a remote-first engagement with an international team. The profile is consistent: someone who operates with clarity, builds systems that last, and brings genuine care to the work.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section edu-section" id="education">
+  <div class="container">
+    <p class="sec-label">Education and Development</p>
+    <h2 class="sec-title">Qualifications and Training</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div>
+        <div class="edu-block-label">Academic Background</div>
+        <div class="edu-entry">
+          <p class="edu-degree">Associate Degree in Information Technology</p>
+          <p class="edu-school">Ghana Technology University College, 2013 to 2015</p>
+          <p class="edu-note">Final Year Project: Design of a Drug Availability and Pharmacy Location App (mobile system incorporating database architecture, location data integration, and user interface design)</p>
+        </div>
+        <div class="edu-entry">
+          <p class="edu-degree">West Africa Senior School Certificate (WASSCE)</p>
+          <p class="edu-school">Achimota School, 2009 to 2013</p>
+        </div>
+      </div>
+      <div>
+        <div class="edu-block-label">Professional Development</div>
+        <div class="dev-pills">
+          <div class="dev-pill">AML and Counter-Terrorist Financing (Standard)</div>
+          <div class="dev-pill">AML and Counter-Terrorist Financing (Advanced)</div>
+          <div class="dev-pill">Responsible Gaming Certification</div>
+          <div class="dev-pill">Ghana Grows Career Clinic</div>
+          <div class="dev-pill">Google Developer Group, DevFest Accra</div>
+          <div class="dev-pill">Africa Mobile and ICT Expo (MOBEX 2015)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="section refs-section" id="references">
+  <div class="container">
+    <p class="sec-label">Professional References</p>
+    <h2 class="sec-title">Referees</h2>
+    <div class="divider"></div>
+    <div class="refs-grid">
+      <div class="ref-card">
+        <p class="ref-name">Jane Danquah</p>
+        <p class="ref-title">HR Consultant, Sports Betting Group Ghana Limited (Betway Ghana)</p>
+        <p class="ref-contact">jainne04@yahoo.com<br>+233 502 467 284</p>
+      </div>
+      <div class="ref-card">
+        <p class="ref-name">Albert Amoah</p>
+        <p class="ref-title">Quality Assessor, Sports Betting Group Ghana Limited (Betway Ghana)</p>
+        <p class="ref-contact">albertmems@gmail.com<br>+233 570 306 310</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAPS AND RECOMMENDATIONS -->
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2 class="contact-title">Open to the right opportunity.</h2>
+  <p class="contact-sub">Remote or Accra-based. Available now.</p>
+  <div class="contact-links">
+    <a href="mailto:kweku.cobbina01@gmail.com" class="contact-link">kweku.cobbina01@gmail.com</a>
+    <a href="tel:+233553665266" class="contact-link">+233 553 665 266</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Hayford N. Kweku Cobbina
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.exp-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
